@@ -1,0 +1,4 @@
+.env*
+.key-path
+__pycache__/
+*.forma.json

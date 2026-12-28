@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormaFlow · 生成式设计工作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<body class="landing"><header>
+
+  <strong id="home" title="回到创作首页"><img src="mark.svg" width="29">FormaFlow <small>2.0</small></strong><span class="slash">/</span>
+  <b class="project">生成式设计工作台</b>
+  <button id="save" title="保存或打开项目" data-icon="folder-open"></button>
+  <div class="grow"></div>
+  <button id="model">DeepSeek</button><button id="undo" data-icon="undo-2" title="撤销 (Ctrl Z)"></button><button id="redo" data-icon="redo-2" title="重做"></button>
+  <i></i><button id="preview" data-icon="play">预览</button><button class="primary" id="export" data-icon="download">导出</button>
+  <button id="help" title="演示指南" data-icon="circle-help"></button>
+</header>
+<div id="landing">
+<div class="welcome">
+<div class="eyebrow">✦　FORMA STUDIO</div>
+<h1>今天，想设计什么？</h1>
+<div class="creator"><textarea rows="3" id="brief" placeholder="描述你的创意，例如「为山隐西湖龙井设计春茶海报，东方留白，售价 299 元」"></textarea>
+<div class="row"><button id="asset" data-icon="paperclip">上传产品图</button>
+<select id="format" aria-label="尺寸"><option>方形海报</option><option>竖屏故事</option><option>官网横幅</option><option>三种尺寸</option></select>
+<div class="grow"></div><button id="create" class="primary" data-icon="sparkles">开始生成</button></div></div>
+<div id="quick" class="row"></div><div id="progress"></div>
+</div>
+<div class="row intro"><h2>从示例开始</h2><div class="grow"></div><button id="blank" data-icon="plus">空白画布</button><button id="resume" hidden>继续编辑</button></div>
+<div id="samples"></div>
+</div>
+<main>
+<aside id="agent">
+  <div class="heading"><span class="spark" data-icon="sparkles"></span>Forma 设计助手<div class="grow"></div><button data-icon="panel-left-close" id="hideLeft" title="收起助手"></button></div>
+  <section id="messages">
+  </section>
+  <div class="bottom">
+    <div class="suggest">快捷修改</div>
+    <div id="chips"></div>
+    <form><textarea aria-label="输入修改需求" placeholder="描述想修改的内容，例如「改价为 16.9」" rows="2"></textarea>
+    <div class="row"><button type="button" title="添加图片" id="attach" data-icon="paperclip"></button><button id="scope" type="button"></button><div class="grow"></div><button class="primary" id="send" title="发送" data-icon="arrow-up"></button></div>
+    </form>
+  </div>
+</aside>
+<div id="desk">
+  <nav class="float"><button id="showLeft" data-icon="panel-left-open" title="展开助手"></button><button id="pointer" data-icon="mouse-pointer-2" title="选择 (V)"></button><button id="hand" data-icon="hand" title="平移 (H)"></button><i></i><button id="type" data-icon="type" title="添加文字"></button><button id="upload" data-icon="image-plus" title="添加图片"></button><button id="brand" data-icon="shapes" title="插入矢量图形"></button><i></i><button id="minus" data-icon="minus" title="缩小"></button><button id="zoom" title="重置缩放"></button><button id="plus" data-icon="plus" title="放大"></button><button id="fit" data-icon="maximize" title="适应窗口 (0)"></button><button id="showRight" data-icon="panel-right-open" title="展开属性"></button></nav>
+  <div id="stage"></div>
+</div>
+<aside id="right">
+  <div class="heading">图层<div class="grow"></div><button id="hideRight" data-icon="panel-right-close" title="收起属性"></button></div>
+  <div id="layers"></div><div id="props"></div>
+</aside>
+</main>
+<input hidden type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+<input hidden type="file" id="projectFile" accept=".json">
+<dialog></dialog><div id="toast" role="status"></div>
+<script src="vendor/icons.js"></script><script src="vendor/zip.js"></script><script src="render.js"></script><script src="app.js"></script>
+</html>
