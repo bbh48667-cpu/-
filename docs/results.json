@@ -1,0 +1,37 @@
+{
+  "browser": "159.0.4402.78",
+  "silent_start": true,
+  "start_rms": 0.05123,
+  "pin_volume_mute_restore_reset": true,
+  "solo_rms": {
+    "lake": 0.023115,
+    "wind": 0.030501,
+    "crickets": 0.004002,
+    "fire": 0.021283,
+    "rain": 0.023102,
+    "waves": 0.030909,
+    "birds": 0.01328,
+    "brook": 0.027301
+  },
+  "wav": {
+    "frames": 1323000,
+    "rms": 0.06474,
+    "peak": 16111
+  },
+  "scene_switch_rapid_shuffle_drafts": true,
+  "safe_storage_save_restore_delete_invalid_json": true,
+  "immersive_keyboard": true,
+  "invalid_timer_preset_cancel": true,
+  "one_minute_rms": {
+    "11": 0.080382,
+    "49": 0.074784,
+    "54": 0.025571,
+    "58": 0.007394,
+    "59": 0.003074,
+    "61": 0
+  },
+  "min_rms_before_fade": 0.025891,
+  "viewports": 11,
+  "touch_reduced_motion": true,
+  "errors": []
+}

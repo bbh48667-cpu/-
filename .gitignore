@@ -1,4 +1,5 @@
-.env*
-.key-path
+dist/
 __pycache__/
-*.forma.json
+*.pyc
+.DS_Store
+Thumbs.db

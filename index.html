@@ -1,57 +1,78 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FormaFlow · 生成式设计工作台</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="mark.svg">
-<body class="landing"><header>
-
-  <strong id="home" title="回到创作首页"><img src="mark.svg" width="29">FormaFlow <small>2.0</small></strong><span class="slash">/</span>
-  <b class="project">生成式设计工作台</b>
-  <button id="save" title="保存或打开项目" data-icon="folder-open"></button>
-  <div class="grow"></div>
-  <button id="model">DeepSeek</button><button id="undo" data-icon="undo-2" title="撤销 (Ctrl Z)"></button><button id="redo" data-icon="redo-2" title="重做"></button>
-  <i></i><button id="preview" data-icon="play">预览</button><button class="primary" id="export" data-icon="download">导出</button>
-  <button id="help" title="演示指南" data-icon="circle-help"></button>
-</header>
-<div id="landing">
-<div class="welcome">
-<div class="eyebrow">✦　FORMA STUDIO</div>
-<h1>今天，想设计什么？</h1>
-<div class="creator"><textarea rows="3" id="brief" placeholder="描述你的创意，例如「为山隐西湖龙井设计春茶海报，东方留白，售价 299 元」"></textarea>
-<div class="row"><button id="asset" data-icon="paperclip">上传产品图</button>
-<select id="format" aria-label="尺寸"><option>方形海报</option><option>竖屏故事</option><option>官网横幅</option><option>三种尺寸</option></select>
-<div class="grow"></div><button id="create" class="primary" data-icon="sparkles">开始生成</button></div></div>
-<div id="quick" class="row"></div><div id="progress"></div>
-</div>
-<div class="row intro"><h2>从示例开始</h2><div class="grow"></div><button id="blank" data-icon="plus">空白画布</button><button id="resume" hidden>继续编辑</button></div>
-<div id="samples"></div>
-</div>
-<main>
-<aside id="agent">
-  <div class="heading"><span class="spark" data-icon="sparkles"></span>Forma 设计助手<div class="grow"></div><button data-icon="panel-left-close" id="hideLeft" title="收起助手"></button></div>
-  <section id="messages">
-  </section>
-  <div class="bottom">
-    <div class="suggest">快捷修改</div>
-    <div id="chips"></div>
-    <form><textarea aria-label="输入修改需求" placeholder="描述想修改的内容，例如「改价为 16.9」" rows="2"></textarea>
-    <div class="row"><button type="button" title="添加图片" id="attach" data-icon="paperclip"></button><button id="scope" type="button"></button><div class="grow"></div><button class="primary" id="send" title="发送" data-icon="arrow-up"></button></div>
-    </form>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081f32">
+  <meta name="description" content="听屿是一间可以随身带走的自然声景混音室。在六幅风景中自由搭配八种声音，定时收听，收藏配方或导出立体声片段。">
+  <title>听屿 Tingyu · 自然声景</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/art/lake.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scenes.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="stage" aria-hidden="true">
+    <div id="art"><img src="assets/art/lake.webp" alt="" fetchpriority="high" class="visible"></div>
+    <div class="shade"></div>
+    <canvas id="air"></canvas>
   </div>
-</aside>
-<div id="desk">
-  <nav class="float"><button id="showLeft" data-icon="panel-left-open" title="展开助手"></button><button id="pointer" data-icon="mouse-pointer-2" title="选择 (V)"></button><button id="hand" data-icon="hand" title="平移 (H)"></button><i></i><button id="type" data-icon="type" title="添加文字"></button><button id="upload" data-icon="image-plus" title="添加图片"></button><button id="brand" data-icon="shapes" title="插入矢量图形"></button><i></i><button id="minus" data-icon="minus" title="缩小"></button><button id="zoom" title="重置缩放"></button><button id="plus" data-icon="plus" title="放大"></button><button id="fit" data-icon="maximize" title="适应窗口 (0)"></button><button id="showRight" data-icon="panel-right-open" title="展开属性"></button></nav>
-  <div id="stage"></div>
-</div>
-<aside id="right">
-  <div class="heading">图层<div class="grow"></div><button id="hideRight" data-icon="panel-right-close" title="收起属性"></button></div>
-  <div id="layers"></div><div id="props"></div>
-</aside>
-</main>
-<input hidden type="file" id="photo" accept="image/png,image/jpeg,image/webp">
-<input hidden type="file" id="projectFile" accept=".json">
-<dialog></dialog><div id="toast" role="status"></div>
-<script src="vendor/icons.js"></script><script src="vendor/zip.js"></script><script src="render.js"></script><script src="app.js"></script>
+  <div id="app">
+    <header class="top">
+      <div class="brand" aria-label="听屿 Tingyu">
+        <img src="assets/mark.svg" alt="" width="48" height="42">
+        <span>听屿</span><span class="wordmark">TINGYU</span>
+      </div>
+      <nav aria-label="收听工具">
+        <button type="button" id="library" aria-label="我的收藏" aria-haspopup="dialog"><i data-icon="heart"></i><span>我的收藏</span></button>
+        <button type="button" id="clock" aria-label="定时关闭" aria-haspopup="dialog"><i data-icon="timer"></i><span id="clockLabel">定时关闭</span></button>
+        <span class="separator"></span>
+        <button type="button" class="expand" id="immersive" aria-label="沉浸模式" title="沉浸模式 (F)"><i data-icon="expand"></i></button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div id="copy" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow"><span id="edition">SCENE 01</span><span class="rule"></span><span id="altTitle" lang="en">MOONLIT LAKE</span></div>
+        <h1 id="title">月下松湖</h1>
+        <p id="verse">晚风穿过松林，月光在湖面轻轻摇晃。</p>
+      </div>
+      <div class="player">
+        <button type="button" id="play" class="play" aria-label="播放" title="播放 (空格)"><i data-icon="play"></i></button>
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="actions">
+          <button type="button" id="heart" class="round glass" aria-label="收藏当前配方" title="收藏当前配方"><i data-icon="heart"></i></button>
+          <button type="button" id="mix" class="glass mix" aria-haspopup="dialog"><i data-icon="sliders"></i>混音台</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="spots" role="group" aria-label="画面中的声音"></div>
+    <section id="gallery" class="gallery" aria-label="选择声景">
+      <div class="shelf">
+        <h2>探索声景</h2>
+        <div class="browse">
+          <button type="button" id="shuffle" title="随机切换声景"><i data-icon="shuffle"></i><span>随机漫游</span></button>
+          <button type="button" id="prev" class="round arrow" title="上一幅 (←)" aria-label="上一幅"><i data-icon="left"></i></button>
+          <button type="button" id="next" class="round arrow" title="下一幅 (→)" aria-label="下一幅"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+  </div>
+  <button type="button" class="glass" id="leave" hidden aria-label="退出沉浸模式"><i data-icon="shrink"></i>退出沉浸</button>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="panel-head">
+      <h2 id="heading"></h2>
+      <button id="close" class="round" aria-label="关闭" autofocus><i data-icon="close"></i></button>
+    </div>
+    <div id="panelBody"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>请在支持 JavaScript 的浏览器中打开听屿。</noscript>
+</body>
 </html>

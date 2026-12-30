@@ -1,0 +1,9 @@
+* text=auto
+*.js text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+assets/audio/*.js -diff linguist-generated=true
+*.webp binary
+*.woff2 binary
+*.jpg binary
